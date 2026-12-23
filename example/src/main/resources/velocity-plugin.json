@@ -1,0 +1,6 @@
+{
+  "id": "command-example",
+  "name": "CommandExample",
+  "version": "2.0.0",
+  "main": "io.github.carlosliszt.command.example.VelocityExample"
+}

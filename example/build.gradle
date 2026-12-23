@@ -1,0 +1,26 @@
+java {
+    disableAutoTargetJvm()
+}
+
+compileJava {
+    options.release = 8
+}
+
+configurations.compileClasspath {
+    exclude group: 'net.md-5', module: 'bungeecord-protocol'
+}
+
+dependencies {
+    implementation project(':bukkit')
+    implementation project(':bungee')
+    implementation project(':velocity')
+    compileOnly('org.spigotmc:spigot-api:1.8.8-R0.1-SNAPSHOT') { transitive = false }
+    compileOnly 'net.md-5:bungeecord-api:1.16-R0.4'
+    compileOnly 'com.velocitypowered:velocity-api:3.1.1'
+}
+
+jar {
+    archiveFileName = 'command-example.jar'
+    dependsOn configurations.runtimeClasspath
+    from { configurations.runtimeClasspath.collect { zipTree(it) } }
+}
