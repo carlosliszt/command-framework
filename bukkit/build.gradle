@@ -1,0 +1,6 @@
+dependencies {
+    api project(':core')
+    compileOnly 'org.spigotmc:spigot-api:1.8.8-R0.1-SNAPSHOT'
+    testImplementation 'org.spigotmc:spigot-api:1.8.8-R0.1-SNAPSHOT'
+    testImplementation 'org.mockito:mockito-core:5.11.0'
+}
